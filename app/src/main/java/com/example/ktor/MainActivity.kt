@@ -1,0 +1,21 @@
+package com.example.ktor
+
+
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+
+
+class MainActivity : ComponentActivity() {
+    private val viewModel = PetViewModel()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            PetApp(viewModel)
+        }
+    }
+}
+
+

@@ -2,15 +2,14 @@ package com.example.ktor
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun PetApp(viewModel: PetViewModel) {
-    val pets by viewModel.pets.collectAsState()
+fun ContactoApp(viewModel: ContactoViewModel) {
+    /*val pets by viewModel.pets.collectAsState()
 
     LaunchedEffect(Unit) {
         viewModel.loadPets()
@@ -107,7 +106,7 @@ fun PetApp(viewModel: PetViewModel) {
         ) {
             Text(if (editingId == null) "Agregar Mascota" else "Actualizar Mascota")
         }
-    }
+    }*/
 }
 
 

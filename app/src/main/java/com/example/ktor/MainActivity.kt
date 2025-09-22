@@ -8,12 +8,12 @@ import androidx.activity.compose.setContent
 
 
 class MainActivity : ComponentActivity() {
-    private val viewModel = PetViewModel()
+    private val viewModel = ContactoViewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            PetApp(viewModel)
+            // Llamamos a la función composable principal
         }
     }
 }

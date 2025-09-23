@@ -2,6 +2,7 @@ package com.example.ktor
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -9,46 +10,49 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun ContactoApp(viewModel: ContactoViewModel) {
-    /*val pets by viewModel.pets.collectAsState()
+    val contactos by viewModel.contactos.collectAsState()
 
     LaunchedEffect(Unit) {
-        viewModel.loadPets()
+        viewModel.loadContacto()
     }
 
-    var name by remember { mutableStateOf("") }
-    var age by remember { mutableStateOf("") }
-    var colour by remember { mutableStateOf("") }
+    var nombre by remember { mutableStateOf("") }
+    var telefono by remember { mutableStateOf("") }
+    var correo by remember { mutableStateOf("") }
+    var direccion by remember { mutableStateOf("") }
     var editingId by remember { mutableStateOf<String?>(null) }
 
     Column(Modifier.padding(16.dp)) {
-        Text("Lista de Mascotas", style = MaterialTheme.typography.titleLarge)
+        Text("Lista de Contactos", style = MaterialTheme.typography.titleLarge)
 
         Spacer(Modifier.height(8.dp))
 
         LazyColumn {
-            items(pets) { pet ->
+            items(contactos) { contacto ->
                 Card(
                     Modifier
                         .fillMaxWidth()
                         .padding(4.dp)
                 ) {
                     Column(Modifier.padding(8.dp)) {
-                        Text("Nombre: ${pet.name}")
-                        Text("Edad: ${pet.age}")
-                        Text("Color: ${pet.colour}")
+                        Text("Nombre: ${contacto.nombre}")
+                        Text("Telefono: ${contacto.telefono}")
+                        Text("Correo: ${contacto.correo}")
+                        Text("Direccion: ${contacto.direccion}")
                         Row {
                             Button(onClick = {
                                 // Eliminar
-                                viewModel.deletePet(pet._id!!)
+                                viewModel.deleteContacto(contacto.id!!)
                             }, modifier = Modifier.padding(end = 8.dp)) {
                                 Text("Eliminar")
                             }
                             Button(onClick = {
                                 // Editar -> cargamos en los TextField
-                                editingId = pet._id
-                                name = pet.name
-                                age = pet.age.toString()
-                                colour = pet.colour
+                                editingId = contacto.id
+                                nombre = contacto.nombre
+                                telefono = contacto.telefono
+                                correo = contacto.correo
+                                direccion = contacto.direccion
                             }) {
                                 Text("Editar")
                             }
@@ -61,21 +65,27 @@ fun ContactoApp(viewModel: ContactoViewModel) {
         Spacer(Modifier.height(16.dp))
 
         OutlinedTextField(
-            value = name,
-            onValueChange = { name = it },
+            value = nombre,
+            onValueChange = { nombre = it },
             label = { Text("Nombre") },
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
         )
         OutlinedTextField(
-            value = age,
-            onValueChange = { age = it },
-            label = { Text("Edad") },
+            value = telefono,
+            onValueChange = { telefono = it },
+            label = { Text("Telefono") },
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
         )
         OutlinedTextField(
-            value = colour,
-            onValueChange = { colour = it },
-            label = { Text("Color") },
+            value = correo,
+            onValueChange = { correo = it },
+            label = { Text("Correo") },
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+        )
+        OutlinedTextField(
+            value = direccion,
+            onValueChange = { direccion = it },
+            label = { Text("Direccion") },
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
         )
 
@@ -83,30 +93,32 @@ fun ContactoApp(viewModel: ContactoViewModel) {
 
         Button(
             onClick = {
-                if (name.isNotBlank() && age.isNotBlank() && colour.isNotBlank()) {
-                    val pet = Pet(
-                        _id = editingId, // null = nuevo, !=null = editar
-                        name = name,
-                        age = age.toInt(),
-                        colour = colour
+                if (nombre.isNotBlank() && telefono.isNotBlank() && correo.isNotBlank() && direccion.isNotBlank()) {
+                    val contacto = Contacto(
+                        id = editingId,
+                        nombre = nombre,
+                        telefono = telefono,
+                        correo = correo,
+                        direccion = direccion
                     )
                     if (editingId == null) {
-                        viewModel.addPet(pet)
+                        viewModel.addContacto(contacto)
                     } else {
-                        viewModel.updatePet(pet)
+                        viewModel.updateContacto(contacto)
                     }
                     // limpiar
-                    name = ""
-                    age = ""
-                    colour = ""
+                    nombre = ""
+                    telefono = ""
+                    correo = ""
+                    direccion = ""
                     editingId = null
                 }
             },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(if (editingId == null) "Agregar Mascota" else "Actualizar Mascota")
+            Text(if (editingId == null) "Agregar Contacto" else "Actualizar Contacto")
         }
-    }*/
+    }
 }
 
 

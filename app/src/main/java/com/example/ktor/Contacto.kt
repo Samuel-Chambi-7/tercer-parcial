@@ -1,8 +1,8 @@
 package com.example.ktor
 data class Contacto(
-    val id: Int? = null,
+    val id: Int,
     val nombre: String,
     val telefono: String,
-    val correo: Int,
+    val correo: String,
     val direccion: String
 )

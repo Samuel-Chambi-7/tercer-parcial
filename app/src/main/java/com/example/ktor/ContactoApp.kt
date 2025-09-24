@@ -20,47 +20,11 @@ fun ContactoApp(viewModel: ContactoViewModel) {
     var telefono by remember { mutableStateOf("") }
     var correo by remember { mutableStateOf("") }
     var direccion by remember { mutableStateOf("") }
-    var editingId by remember { mutableStateOf<String?>(null) }
+    var editingId by remember { mutableStateOf<Int>(0) }
 
     Column(Modifier.padding(16.dp)) {
         Text("Lista de Contactos", style = MaterialTheme.typography.titleLarge)
 
-        Spacer(Modifier.height(8.dp))
-
-        LazyColumn {
-            items(contactos) { contacto ->
-                Card(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(4.dp)
-                ) {
-                    Column(Modifier.padding(8.dp)) {
-                        Text("Nombre: ${contacto.nombre}")
-                        Text("Telefono: ${contacto.telefono}")
-                        Text("Correo: ${contacto.correo}")
-                        Text("Direccion: ${contacto.direccion}")
-                        Row {
-                            Button(onClick = {
-                                // Eliminar
-                                viewModel.deleteContacto(contacto.id!!)
-                            }, modifier = Modifier.padding(end = 8.dp)) {
-                                Text("Eliminar")
-                            }
-                            Button(onClick = {
-                                // Editar -> cargamos en los TextField
-                                editingId = contacto.id
-                                nombre = contacto.nombre
-                                telefono = contacto.telefono
-                                correo = contacto.correo
-                                direccion = contacto.direccion
-                            }) {
-                                Text("Editar")
-                            }
-                        }
-                    }
-                }
-            }
-        }
 
         Spacer(Modifier.height(16.dp))
 
@@ -101,7 +65,7 @@ fun ContactoApp(viewModel: ContactoViewModel) {
                         correo = correo,
                         direccion = direccion
                     )
-                    if (editingId == null) {
+                    if (editingId == 0) {
                         viewModel.addContacto(contacto)
                     } else {
                         viewModel.updateContacto(contacto)
@@ -111,12 +75,48 @@ fun ContactoApp(viewModel: ContactoViewModel) {
                     telefono = ""
                     correo = ""
                     direccion = ""
-                    editingId = null
+                    editingId = 0
                 }
             },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(if (editingId == null) "Agregar Contacto" else "Actualizar Contacto")
+            Text(if (editingId == 0) "Agregar Contacto" else "Actualizar Contacto")
+        }
+        Spacer(Modifier.height(8.dp))
+
+        LazyColumn {
+            items(contactos) { contacto ->
+                Card(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(4.dp)
+                ) {
+                    Column(Modifier.padding(8.dp)) {
+                        Text("Nombre: ${contacto.nombre}")
+                        Text("Telefono: ${contacto.telefono}")
+                        Text("Correo: ${contacto.correo}")
+                        Text("Direccion: ${contacto.direccion}")
+                        Row {
+                            Button(onClick = {
+                                // Eliminar
+                                viewModel.deleteContacto(contacto.id)
+                            }, modifier = Modifier.padding(end = 8.dp)) {
+                                Text("Eliminar")
+                            }
+                            Button(onClick = {
+                                // Editar -> cargamos en los TextField
+                                editingId = contacto.id
+                                nombre = contacto.nombre
+                                telefono = contacto.telefono
+                                correo = contacto.correo
+                                direccion = contacto.direccion
+                            }) {
+                                Text("Editar")
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

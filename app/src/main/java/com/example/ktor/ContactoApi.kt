@@ -8,16 +8,16 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.*
 interface ContactoApi {
-    @GET("unicorns")
+    @GET("contactos")
     suspend fun getContacto(): List<Contacto>
 
-    @POST("unicorns")
-    suspend fun addContacto(@Body pet: Contacto): Contacto
+    @POST("contactos")
+    suspend fun addContacto(@Body contacto: Contacto): Contacto
 
-    @PUT("unicorns/{id}")
-    suspend fun updateContacto(@Path("id") id: Int, @Body pet: Contacto): Contacto
+    @PUT("contactos/{id}")
+    suspend fun updateContacto(@Path("id") id: Int, @Body contacto: Contacto): Contacto
 
-    @DELETE("unicorns/{id}")
-    suspend fun deletePet(@Path("id") id: Int)
+    @DELETE("contactos/{id}")
+    suspend fun deleteContacto(@Path("id") id: Int)
 }
 

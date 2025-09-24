@@ -13,7 +13,7 @@ class ContactoViewModel : ViewModel() {
     fun loadContacto() {
         viewModelScope.launch {
             try {
-                _contactos.value = ApiClient.ContactoApi.getContacto()
+                _contactos.value = ApiClient.contactoApi.getContacto()
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -23,7 +23,7 @@ class ContactoViewModel : ViewModel() {
     fun addContacto(contacto: Contacto) {
         viewModelScope.launch {
             try {
-                ApiClient.ContactoApi.addContacto(contacto)
+                ApiClient.contactoApi.addContacto(contacto)
                 loadContacto()
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -34,7 +34,7 @@ class ContactoViewModel : ViewModel() {
     fun updateContacto(contacto: Contacto) {
         viewModelScope.launch {
             try {
-                contacto.id?.let { ApiClient.ContactoApi.updateContacto(it, contacto) }
+                contacto.id.let { ApiClient.contactoApi.updateContacto(it, contacto) }
                 loadContacto()
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -45,7 +45,7 @@ class ContactoViewModel : ViewModel() {
     fun deleteContacto(id: Int) {
         viewModelScope.launch {
             try {
-                ApiClient.ContactoApi.deletePet(id)
+                ApiClient.contactoApi.deleteContacto(id)
                 loadContacto()
             } catch (e: Exception) {
                 e.printStackTrace()
